@@ -62,6 +62,8 @@ mkdir batch-XX
 Commit messages end with the session's attribution lines.
 Link format: `https://raw.githubusercontent.com/jloganh06-svg/reel-stories/batch-XX/batch-XX/<file>.mp4`
 Check every link returns HTTP 200 before scheduling.
+If a branch link still 404s right after a push (raw.githubusercontent caches branch names for a few minutes), use the commit link instead: `https://raw.githubusercontent.com/jloganh06-svg/reel-stories/<commit sha>/batch-XX/<file>.mp4`.
+If `git push` fails with HTTP 408 while a render is running, just retry once.
 
 ## 6. Schedule in Metricool
 
